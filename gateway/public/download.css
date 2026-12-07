@@ -1,0 +1,3 @@
+.download-meta{display:grid;gap:8px;padding:18px 20px;margin:0 0 24px;background:#212121;border:1px solid rgba(255,255,255,.1);border-radius:20px;line-height:1.7}
+.download-meta strong{color:#fff;font-size:16px;font-weight:500;overflow-wrap:anywhere}.download-meta span{color:#afafaf;font-size:13px}
+#download-button,#download-check{margin-top:20px}.pair-status{min-height:24px}

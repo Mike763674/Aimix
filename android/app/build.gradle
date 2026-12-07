@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.aimix.mobile'
+    compileSdk 36
+    buildToolsVersion '36.1.0'
+    defaultConfig {
+        applicationId 'com.aimix.mobile'
+        minSdk 26
+        targetSdk 36
+        versionCode 74
+        versionName '0.21.22'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    buildTypes { release { minifyEnabled false; debuggable false } }
+    sourceSets { main { assets.srcDirs += layout.buildDirectory.dir("generated/aimixAssets") } }
+}
+
+tasks.register('copyMigrationSessionMemory', Copy) {
+    from rootProject.file('../src/session-memory.js')
+    into layout.buildDirectory.dir('generated/aimixAssets')
+    rename { 'migration-session-memory.js' }
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn tasks.named('copyMigrationSessionMemory')
+    }
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.aimix.mobile.notificationprobe" android:versionCode="1" android:versionName="1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+    <instrumentation android:name=".NotificationProbe" android:targetPackage="com.aimix.mobile" android:label="Owned emulator notification QA" />
+    <instrumentation android:name=".InputProbe" android:targetPackage="com.aimix.mobile" android:label="Owned emulator input QA" />
+    <application android:label="AImix notification QA" android:allowBackup="false" />
+</manifest>

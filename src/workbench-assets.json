@@ -1,0 +1,23 @@
+{
+  "styles": ["/src/styles.css"],
+  "scripts": [
+    "/src/safety-policy.js",
+    "/src/bridge-client.js",
+    "/src/message-renderer.js",
+    "/src/device-viewport.js",
+    "/src/timeline-window.js",
+    "/src/session-memory.js",
+    "/src/connection-health.js",
+    "/src/app-transfer.js",
+    "/src/app-claude-panels.js",
+    "/src/app-codex-directory.js",
+    "/src/app-applications.js",
+    "/src/app-questions.js",
+    "/src/app-offline-demo.js",
+    "/src/app-dialogs.js",
+    "/src/app.js",
+    "/src/ui-shell.js",
+    "/src/device-info.js",
+    "/src/install-app.js"
+  ]
+}

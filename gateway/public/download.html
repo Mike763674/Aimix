@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <title>AImix · 领取安装包</title>
+  <link rel="stylesheet" href="/gateway/pair.css">
+  <link rel="stylesheet" href="/gateway/download.css">
+  <script defer src="/gateway/download.js"></script>
+</head>
+<body>
+  <div class="pair-layout">
+    <header class="pair-header"><span class="brand">AI<span>mix</span></span><span class="header-label">专属下载</span></header>
+    <main class="pair-main"><section class="pair-card" aria-labelledby="download-title">
+      <p class="eyebrow">AImix · Android App</p>
+      <h1 id="download-title">领取你的安装包。</h1>
+      <p class="pair-intro">仅指定的已配对设备可领取一次。打开此页不会消耗下载次数。</p>
+      <div id="download-meta" class="download-meta" hidden><strong id="download-name"></strong><span id="download-size"></span><span id="download-expiry"></span></div>
+      <p id="download-status" class="pair-status" role="status" aria-live="polite">正在确认设备与下载链接…</p>
+      <button id="download-button" class="primary-button" type="button" disabled hidden>下载 APK</button>
+      <button id="download-check" class="primary-button" type="button" hidden>重新检查连接</button>
+      <p class="pair-note">请用之前配对的手机浏览器打开。点击下载后，本链接即失效。</p>
+      <noscript><p class="pair-status">需要启用 JavaScript 才能安全领取安装包。</p></noscript>
+    </section></main>
+    <footer class="pair-footer"><span>你的设备</span><span aria-hidden="true">·</span><span>一次领取</span></footer>
+  </div>
+</body>
+</html>

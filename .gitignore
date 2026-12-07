@@ -1,0 +1,19 @@
+.aimix-lab/
+.aimix-local/
+node_modules/
+__pycache__/
+*.pyc
+tests/.tmp/
+android/.gradle/
+android/local.properties
+android/**/build/
+*.apk
+*.aab
+
+# Local secrets and signing material never belong in the repository.
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*

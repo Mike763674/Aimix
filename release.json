@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "versionName": "0.21.22",
+  "versionCode": 74,
+  "publicOrigin": "https://203.0.113.10:4443",
+  "migratedOrigins": ["https://203.0.113.20:4443", "https://203.0.113.30"],
+  "retiredHosts": ["203.0.113.40"]
+}

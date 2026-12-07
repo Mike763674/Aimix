@@ -1,0 +1,32 @@
+[Unit]
+Description=AImix authenticated TCP relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aimix-frp
+Group=aimix-frp
+ExecStart=/opt/aimix-frp/0.71.1/frps -c /etc/aimix-frp/frps.toml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+UMask=0077
+LimitNOFILE=4096
+MemoryMax=192M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target

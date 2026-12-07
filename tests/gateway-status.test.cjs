@@ -1,0 +1,21 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path'),http=require('node:http'),https=require('node:https');
+const {createGateway}=require('../gateway/server.cjs');
+test('connection diagnosis is authenticated, bounded, and does not confuse a missing bridge with an invalid device',async t=>{
+  const temporary=path.join(__dirname,'.tmp');await fs.mkdir(temporary,{recursive:true});
+  const root=await fs.mkdtemp(path.join(temporary,'gateway-status-'));let healthy=true,hold=null,calls=0;
+  const backend=http.createServer((request,response)=>{calls++;assert.equal(request.url,'/api/health');assert.equal(request.method,'GET');const reply=()=>{response.writeHead(healthy?200:503,{'Content-Type':'application/json'});response.end(JSON.stringify({ok:healthy}));};if(hold)hold(reply);else reply();});
+  await new Promise(resolve=>backend.listen(0,'127.0.0.1',resolve));
+  const cert=await fs.readFile(path.join(__dirname,'fixtures/tls-localhost-cert.pem')),key=await fs.readFile(path.join(__dirname,'fixtures/tls-localhost-key.pem'));
+  const gateway=createGateway({projectRoot:root,publicOrigin:'https://localhost',backendPort:backend.address().port,cert,key});await gateway.listen(0);
+  t.after(async()=>{await gateway.close();await new Promise(resolve=>backend.close(resolve));const resolved=await fs.realpath(root),base=await fs.realpath(temporary);assert.ok(resolved.startsWith(base+path.sep));await fs.rm(resolved,{recursive:true,force:true});});
+  const request=(target,headers={})=>new Promise((resolve,reject)=>{const q=https.get({hostname:'127.0.0.1',port:gateway.server.address().port,servername:'localhost',ca:cert,agent:false,path:target,headers:{Host:'localhost',...headers}},r=>{let body='';r.on('data',x=>body+=x);r.on('end',()=>resolve({status:r.statusCode,body:JSON.parse(body)}));r.on('error',reject);});q.on('error',reject);});
+  assert.equal((await request('/gateway/status')).status,401);assert.equal(calls,0);
+  const code=await gateway.deviceStore.mintPairing();const paired=await gateway.deviceStore.pair(code.code);const headers={Cookie:'__Host-aimix_device='+paired.token};
+  const status=await request('/gateway/status',headers);assert.equal(status.status,200);assert.deepEqual(status.body.gateway,{online:true});assert.deepEqual(status.body.bridge,{online:true});assert.ok(Number.isSafeInteger(status.body.checkedAt));assert.ok(!JSON.stringify(status.body).includes(paired.token));
+  healthy=false;const offline=await request('/gateway/status',headers);assert.equal(offline.status,200);assert.deepEqual(offline.body.bridge,{online:false});assert.equal(await gateway.deviceStore.authenticate(paired.token)!==null,true);
+  assert.equal((await request('/gateway/status?target=evil',headers)).status,400);
+  assert.equal((await request('/gateway/status',{...headers,Origin:'https://evil.invalid'})).status,403);
+  assert.equal((await request('/gateway/status',{...headers,'Sec-Fetch-Site':'cross-site'})).status,403);
+  let release;const reached=new Promise(resolve=>{hold=reply=>{release=reply;resolve();};});const pending=request('/gateway/status',headers);await reached;await gateway.deviceStore.revoke(paired.device.id);release();assert.equal((await pending).status,401);
+});

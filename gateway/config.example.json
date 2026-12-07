@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "enabled": false,
+  "publicOrigin": "https://phone.example.com",
+  "port": 43181,
+  "tls": {
+    "certFile": "tls/fullchain.pem",
+    "keyFile": "tls/privkey.pem"
+  }
+}

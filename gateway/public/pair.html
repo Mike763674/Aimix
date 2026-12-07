@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>AImix · 连接这台电脑</title>
+  <link rel="stylesheet" href="/gateway/pair.css">
+  <script defer src="/gateway/pair.js"></script>
+</head>
+<body>
+  <div class="pair-layout">
+    <header class="pair-header"><span class="brand">AI<span>mix</span></span><span class="header-label">设备配对</span></header>
+    <main class="pair-main">
+      <section class="pair-card" aria-labelledby="pair-title">
+        <div class="connection-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><rect x="4" y="5" width="22" height="17" rx="3"/><path d="M11 28h8M15 22v6"/><rect x="23" y="15" width="9" height="16" rx="2"/><path d="M27 27h1"/></svg></div>
+        <p class="eyebrow">AImix · 连接这台电脑</p>
+        <h1 id="pair-title">把工作台带到手机。</h1>
+        <p class="pair-intro">首次连接时填写一次配对码。这个浏览器会记住这台电脑，以后直接进入工作台。</p>
+
+        <form id="pair-form" autocomplete="off" novalidate hidden>
+          <div class="field">
+            <label for="pair-code">一次性配对码</label>
+            <input id="pair-code" name="pair-code" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="128" aria-describedby="pair-code-hint pair-status" required>
+            <p id="pair-code-hint" class="field-hint">43 位，由字母、数字、_ 和 - 组成。</p>
+          </div>
+          <div class="field">
+            <label for="pair-label">设备名称 <span>选填</span></label>
+            <input id="pair-label" name="pair-label" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="例如：我的手机" aria-describedby="pair-label-hint pair-status">
+            <p id="pair-label-hint" class="field-hint">最多 40 个字符，方便之后辨认。</p>
+          </div>
+          <button id="pair-submit" class="primary-button" type="submit" disabled><span>配对并进入</span><span aria-hidden="true">→</span></button>
+        </form>
+
+        <p id="pair-status" class="pair-status" role="status" aria-live="polite" aria-atomic="true">正在恢复此设备的连接…</p>
+        <button id="pair-check" class="primary-button" type="button" hidden>检查连接</button>
+        <p class="pair-note">这里使用电脑生成的配对码，无需填写 Claude、Codex 的账号或密码。</p>
+        <noscript><p class="pair-status">需要启用 JavaScript 才能提交配对码。</p></noscript>
+      </section>
+    </main>
+    <footer class="pair-footer"><span>你的设备</span><span aria-hidden="true">·</span><span>你的工作台</span></footer>
+  </div>
+</body>
+</html>

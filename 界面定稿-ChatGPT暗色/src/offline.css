@@ -1,0 +1,136 @@
+/* ==========================================================================
+   AImix · ChatGPT 复刻（ChatGPT App 暗色）
+   src/offline.css
+   设计参考：直接复刻 ChatGPT App / chatgpt.com 2026 暗色界面（纯黑底、#212121 胶囊输入框、#303030 气泡与圆形按钮、白色发送键）
+   本文件为完整样式表，可直接替换原项目同名文件；所有 id / class 与 JS 保持兼容。
+   ========================================================================== */
+/* 1 · 设计令牌 */
+:root {
+  color-scheme: dark;
+  /* 取自 chatgpt.com 2026 暗色令牌：纯黑页面、#212121 / #303030 两级表面、白色主操作 */
+  --bg: #000000;
+  --bg-topbar: transparent;
+  --bg-sidebar: #000000;
+  --bg-session: #000000;
+  --bg-conversation: transparent;
+  --bg-elev-1: #212121;
+  --bg-elev-2: #303030;
+  --bg-elev-3: #414141;
+  --bg-hover: #1a1a1a;
+  --bg-selected: #212121;
+  --bg-input: #212121;
+  --bg-code: #171717;
+  --bg-dialog: #212121;
+  --bg-float: rgba(33, 33, 33, .92);
+  --bg-toast: #303030;
+  --bg-composer-area: #000000;
+  --line-composer-area: transparent;
+  --bubble: #303030;
+  --bubble-line: #303030;
+  --bubble-ink: #ffffff;
+  --line: rgba(255, 255, 255, .1);
+  --line-soft: rgba(255, 255, 255, .06);
+  --line-strong: rgba(255, 255, 255, .15);
+  --line-hover: rgba(255, 255, 255, .22);
+  --line-selected: transparent;
+  --ink: #ffffff;
+  --ink-2: #ececec;
+  --ink-3: #afafaf;
+  --ink-4: #8f8f8f;
+  --accent: #ffffff;
+  --accent-hover: #e8e8e8;
+  --accent-ink: #0d0d0d;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(255, 255, 255, .08);
+  --accent-line: rgba(255, 255, 255, .2);
+  --focus: rgba(255, 255, 255, .6);
+  --focus-soft: rgba(255, 255, 255, .1);
+  --selection: rgba(53, 102, 240, .55);
+  --link: #81a6f9;
+  --link-line: rgba(129, 166, 249, .45);
+  --marker: #ececec;
+  --quote-line: rgba(255, 255, 255, .2);
+  --success: #04bb9f;
+  --success-soft: rgba(4, 187, 159, .12);
+  --success-line: rgba(4, 187, 159, .35);
+  --warning: #ffcc38;
+  --warning-soft: rgba(255, 204, 56, .1);
+  --warning-line: rgba(255, 204, 56, .3);
+  --warning-ink: #fee096;
+  --danger: #ff6764;
+  --danger-soft: rgba(255, 103, 100, .12);
+  --danger-soft-2: rgba(255, 103, 100, .2);
+  --danger-line: rgba(255, 103, 100, .35);
+  --running: #81a6f9;
+  --running-soft: rgba(129, 166, 249, .22);
+  --kind-thinking: #afafaf;
+  --kind-tool: #afafaf;
+  --kind-file: #afafaf;
+  --kind-agent: #afafaf;
+  --kind-task: #afafaf;
+  --code-ink: #ececec;
+  --code-inline-bg: rgba(255, 255, 255, .1);
+  --code-inline-ink: #ffffff;
+  --claude-mark: #d97757;
+  --pill-dot: #8f8f8f;
+  --pill-dot-soft: transparent;
+  --scrim: rgba(0, 0, 0, .6);
+  --scrollbar: #303030;
+  --seg-bg: #171717;
+  --seg-line: rgba(255, 255, 255, .08);
+  --seg-thumb: #303030;
+  --seg-thumb-shadow: none;
+  --seg-active-ink: #ffffff;
+  --chip-bg: transparent;
+  --chip-line: rgba(255, 255, 255, .15);
+  --input-line: #303030;
+  --input-line-focus: #414141;
+  --meter-track: #303030;
+  --meter-fill: #ffffff;
+  --brand-bg: transparent;
+  --brand-ink: #ffffff;
+  --shadow-sm: none;
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 0 0 1px rgba(255, 255, 255, .1), 0 16px 48px rgba(0, 0, 0, .7);
+  --shadow-drawer: 1px 0 0 rgba(255, 255, 255, .1), 16px 0 48px rgba(0, 0, 0, .6);
+  --shadow-composer: none;
+  --r-xs: 4px; --r-sm: 8px; --r-md: 10px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --r-brand: 8px; --r-dialog: 24px; --r-sheet: 28px; --r-bubble: 22px;
+  --r-composer: 28px; --r-send: 999px; --r-seg: 999px; --r-chip: 999px;
+  --font-sans: ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Noto Sans SC", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", Consolas, "PingFang SC", "Microsoft YaHei UI", monospace;
+  --font-brand: var(--font-sans);
+  --chat-size: 16px;
+  --sidebar-width: 260px;
+  --topbar-h: 56px;
+  --col-max: 768px;
+  --gutter: 20px;
+}
+
+/* ---------- 离线页骨架 ---------- */
+* { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; align-items: center; padding: max(32px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(32px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px)); background: var(--bg); font-synthesis: none; -webkit-font-smoothing: antialiased; }
+.offline-card { position: relative; width: min(100%, 480px); margin: auto; }
+.offline-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; font-family: var(--font-brand); font-size: 20px; font-weight: 650; letter-spacing: -.02em; }
+.offline-brand img { border-radius: 10px; }
+.offline-brand .brand-name > span { font-weight: 400; color: var(--ink-3); }
+.offline-label { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 12px; font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--warning); }
+.offline-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 4px var(--warning-soft); }
+h1 { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 6vw, 34px); font-weight: 600; letter-spacing: -.025em; line-height: 1.35; }
+.offline-message { margin: 14px 0 32px; font-size: 16px; line-height: 1.8; color: var(--ink-3); }
+.offline-retry { display: inline-flex; align-items: center; gap: 22px; min-height: 48px; padding: 0 18px; font-size: 14.5px; font-weight: 600; text-decoration: none; color: var(--accent-ink); background: var(--accent); border-radius: var(--r-send); transition: background-color .16s ease; }
+.offline-retry:hover { background: var(--accent-hover); }
+.offline-retry:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (max-height: 480px) { body { align-items: start; } .offline-brand { margin-bottom: 24px; } }
+
+body { background: #000; text-align: center; }
+.offline-card { width: min(100%, 420px); }
+.offline-brand { justify-content: center; font-size: 19px; font-weight: 600; }
+.offline-brand .brand-name > span { color: var(--ink); font-weight: 400; }
+.offline-label { color: var(--ink-3); }
+.offline-label::before { background: var(--warning); box-shadow: none; }
+h1 { font-weight: 600; letter-spacing: -.02em; }
+.offline-message { color: var(--ink-3); }
+.offline-retry { gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 500; }

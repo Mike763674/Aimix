@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-design="chatgpt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>AImix · 工作台</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+  <script defer src="src/safety-policy.js"></script>
+  <script defer src="src/bridge-client.js"></script>
+  <script defer src="src/message-renderer.js"></script>
+  <script defer src="src/device-viewport.js"></script>
+  <script defer src="src/timeline-window.js"></script>
+  <script defer src="src/app.js"></script>
+  <script defer src="src/ui-shell.js"></script>
+  <script defer src="src/device-info.js"></script>
+  <script defer src="src/install-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-leading">
+        <button id="workspace-toggle" class="icon-button mobile-nav-toggle" type="button" aria-label="打开工具列表" aria-controls="workspace-nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <a class="brand" href="#" aria-label="AImix 首页"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 20 11 8l6 12M8 15h6M20 8v12"/><circle cx="20" cy="5" r="1"/></svg></span><span class="brand-name">AI<span>mix</span></span><span class="brand-edition">工作台</span></a>
+      </div>
+      <div class="topbar-trailing"><span class="demo-pill">离线演示</span></div>
+    </header>
+
+    <div class="workspace">
+      <button id="sidebar-scrim" class="sidebar-scrim" type="button" aria-label="关闭工具列表" hidden></button>
+      <aside id="workspace-nav" class="sidebar" aria-label="工具入口" tabindex="-1">
+        <div class="sidebar-top"><span class="sidebar-section-title">工具与会话</span><button id="workspace-close" class="icon-button mobile-nav-close" type="button" aria-label="关闭工具列表"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="device-card"><span class="device-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><div><h1>这台电脑</h1><span>本地工作区</span></div><span class="device-tag">LOCAL</span></div>
+        <div id="gateway-device" class="gateway-device" hidden><span class="gateway-paired">已配对</span><span id="gateway-device-label"></span><button id="gateway-logout" type="button" aria-describedby="gateway-exit-note">退出此设备</button></div>
+        <div class="sidebar-heading"><span class="eyebrow">工作入口</span><span class="count">02 演示</span></div>
+
+        <div class="profiles" role="group" aria-label="选择演示工具">
+          <button class="profile selected" data-profile="demo-claude" aria-pressed="true">
+            <span class="profile-mark claude-mark" aria-hidden="true">✳</span>
+            <span class="profile-copy"><strong>Claude 演示</strong><span>文字与代码 · 虚构会话</span></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="profile" data-profile="demo-codex" aria-pressed="false">
+            <span class="profile-mark codex-mark" aria-hidden="true">⌘</span>
+            <span class="profile-copy"><strong>Codex 演示</strong><span>任务进度 · 虚构会话</span></span>
+            <span class="profile-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div id="codex-directory-actions" class="codex-directory-actions" hidden><button id="codex-conversations-open" type="button">选择 Codex 对话</button><button id="codex-new-open" type="button">新建并发送</button></div>
+
+        <div class="real-profiles">
+          <div class="small-label">连接状态</div>
+          <div class="reserved-profile"><span class="reserved-mark" aria-hidden="true">＋</span><span><strong>Pal CLI 实验入口</strong><small>等待你指定，当前未连接</small></span></div>
+          <div class="protected-profile"><span class="lock-icon" aria-hidden="true"></span><span><strong>Moss 不在接入范围</strong><small>本样机没有真实工具连接能力</small></span></div>
+        </div>
+        <section id="app-lifecycle" class="app-lifecycle" aria-labelledby="app-lifecycle-title" hidden>
+          <div class="app-lifecycle-heading"><h2 id="app-lifecycle-title">应用开关</h2><button id="app-lifecycle-refresh" type="button">刷新</button></div>
+          <div id="app-lifecycle-list" class="app-lifecycle-list"></div>
+          <p id="app-lifecycle-status" role="status" aria-live="polite"></p>
+          <p class="app-lifecycle-note">启动使用原桌面快捷方式。彻底关闭会结束该 AI 和任务，代理保持运行。</p>
+        </section>
+        <div class="sidebar-description"><p class="sidebar-intro">演示入口使用虚构内容，真实工具尚未连接。</p></div>
+        <button id="device-info-open" class="device-info-open" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4M11 19h2"/></svg><span>折叠屏手机屏幕适配</span></button>
+        <div class="sidebar-foot">离线模式 · 输入仅保留在页面内存</div>
+        <p id="gateway-exit-note" class="gateway-exit-note" hidden>退出仅撤销这台设备对电脑的访问，电脑上的任务会继续运行。</p>
+      </aside>
+
+      <main id="session-pane" class="session">
+        <div class="session-heading">
+          <div class="session-heading-copy"><div class="session-overline" id="session-overline">CLAUDE / DEMO SESSION</div><h2 id="session-title">Claude 演示</h2></div>
+          <button id="font-toggle" class="font-button" type="button" aria-label="切换为大号字体" title="切换字体大小">Aa<span>＋</span></button>
+        </div>
+        <div class="mode-row">
+          <div class="segmented" role="group" aria-label="显示方式"><button class="active" data-view="text" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>对话流</button><button data-view="window" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>窗口示意</button></div>
+          <span class="sample-label">示例内容 · 未连接电脑</span>
+        </div>
+
+        <div class="timeline-toolbar"><div id="timeline-filters" class="timeline-filters" role="group" aria-label="筛选记录"><button type="button" data-timeline-filter="all" aria-pressed="true">全部</button><button type="button" data-timeline-filter="messages" aria-pressed="false">对话</button><button type="button" data-timeline-filter="activities" aria-pressed="false">活动</button></div><span class="timeline-hint">按时间记录</span></div>
+        <div id="conversation-wrap" class="conversation-wrap">
+          <section class="conversation" id="conversation" data-filter="all" aria-label="演示会话" tabindex="0"></section>
+          <section class="window-preview" id="window-preview" aria-label="虚构窗口示意" hidden>
+            <div class="window-empty-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="25" rx="4"/><path d="M18 41h12M24 34v7M15 18h18M15 24h10"/></svg></div>
+            <h3>窗口捕捉尚未接入</h3>
+            <p>这里会显示电脑上的指定窗口。<br>当前没有截图，也没有控制任何终端。</p>
+            <p class="window-note">真实窗口捕捉将在独立实验环境中验证。</p>
+          </section>
+          <button id="jump-latest" class="jump-latest" type="button" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg><span>回到最新</span></button>
+        </div>
+
+        <footer class="composer-area">
+          <p id="gateway-auth-status" class="gateway-auth-status" role="status" hidden></p><button id="gateway-check" class="gateway-check" type="button" hidden>刷新检查设备连接</button>
+          <div class="quick-actions"><button id="replay" type="button">↻ 播放进度演示</button><button id="clear-demo" type="button">重置当前演示</button><button id="claude-projects-open" type="button" hidden>选择 Claude 项目</button><button id="claude-usage-open" type="button" hidden>查看额度</button><button id="pal-control-toggle" type="button" hidden>启用 Pal 控制</button><button id="pal-control-renew" type="button" hidden>延长控制 15 分钟</button><button id="pal-control-release" type="button" hidden>解除 Pal 控制</button><span id="task-state" role="status">可体验模拟输入</span></div>
+          <section id="pal-control-confirm" class="pal-control-confirm" aria-labelledby="pal-control-title" hidden>
+            <h3 id="pal-control-title">启用当前 Pal 的手机独占输入</h3>
+            <p id="pal-control-description">仅控制已绑定的原 Pal CLI，租期 15 分钟。请先核对：</p>
+            <p id="codex-control-target" class="codex-control-target" hidden></p>
+            <label id="pal-input-ready-row"><input id="pal-input-ready" type="checkbox">原 Pal CLI 的输入框现在为空。</label>
+            <label id="pal-exclusive-ready-row"><input id="pal-exclusive-ready" type="checkbox">启用期间，不在电脑和手机同时输入。</label>
+            <label id="codex-target-ready-row" hidden><input id="codex-target-ready" type="checkbox">已核对以上对话，允许本页向它发送或中断当前轮次。</label>
+            <div><button id="pal-control-enable" type="button" disabled>确认并启用</button><button id="pal-control-cancel" type="button">取消</button></div>
+          </section>
+          <p id="pal-control-state" class="pal-control-state" role="status" hidden></p>
+          <form id="composer" class="composer">
+            <label class="sr-only" for="prompt">输入模拟指令，不会发送给 AI</label>
+            <textarea id="prompt" rows="2" maxlength="2000" placeholder="试着输入一句任务，只在这里模拟…"></textarea>
+            <div class="composer-bottom"><span id="target-label">发送目标：Claude 演示</span><button id="send" type="submit">模拟发送 <span aria-hidden="true">↑</span></button><button id="stop" class="stop-button" type="button" hidden>停止演示 <span aria-hidden="true">■</span></button></div>
+          </form>
+          <div class="composer-footnote">演示输入只保留在当前页面，不发送给 AI。</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <dialog id="codex-directory-dialog" class="codex-directory-dialog" aria-labelledby="codex-directory-title">
+    <div class="codex-directory-heading"><div><span class="eyebrow">原桌面对话</span><h2 id="codex-directory-title">选择 Codex 对话</h2></div><button id="codex-directory-close" class="icon-button" type="button" aria-label="关闭 Codex 对话列表">×</button></div>
+    <div class="codex-directory-body">
+      <p class="codex-directory-note">显示最近对话（最多 50 条，含置顶）。选择已有对话后可直接操作；原窗口的未发送草稿不受影响，当前开发对话保持只读。</p>
+      <div class="codex-directory-toolbar"><button id="codex-catalog-refresh" type="button">刷新列表</button><span id="codex-directory-status" role="status" aria-live="polite">尚未读取目录。</span></div>
+      <div id="codex-conversation-list" class="codex-conversation-list" role="group" aria-label="可选择的最近 Codex 对话"></div>
+      <details id="codex-create-section" class="codex-create-section"><summary>新建对话并发送首条消息</summary>
+        <form id="codex-create-form" class="codex-create-form">
+          <label for="codex-create-title">标题（可选）</label><input id="codex-create-title" type="text" maxlength="80" autocomplete="off" placeholder="便于在列表中找到这次任务">
+          <label for="codex-create-project">项目</label><select id="codex-create-project"><option value="">不指定项目</option></select>
+          <label for="codex-create-prompt">首条消息</label><textarea id="codex-create-prompt" rows="4" maxlength="4000" placeholder="支持多行，最多 4000 字符。点击下方按钮将立即发送给 Codex。"></textarea>
+          <p class="codex-directory-note">此操作会在原桌面中新建对话，并立即提交首条消息。发生连接中断时不会自动重发。</p>
+          <button id="codex-create-submit" type="submit" disabled>新建并发送</button><button id="codex-create-reset" type="button" hidden>已核对旧结果，允许另建对话</button>
+        </form>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="claude-projects-dialog" class="claude-dialog" aria-labelledby="claude-projects-title">
+    <div class="claude-dialog-heading"><div><span id="claude-projects-account" class="eyebrow">CLAUDE</span><h2 id="claude-projects-title">选择项目</h2></div><button id="claude-projects-close" class="icon-button" type="button" aria-label="关闭 Claude 项目列表">×</button></div>
+    <div class="claude-dialog-body">
+      <p id="claude-projects-note" class="claude-dialog-note">查看当前账号的项目和已打开的对话。</p>
+      <div class="claude-project-toolbar"><label class="sr-only" for="claude-project-search">搜索 Claude 项目</label><input id="claude-project-search" type="search" autocomplete="off" placeholder="搜索项目名称或路径"><button id="claude-projects-refresh" type="button">刷新</button></div>
+      <p id="claude-projects-status" class="claude-dialog-status" role="status" aria-live="polite">尚未读取项目。</p>
+      <div id="claude-project-list" class="claude-project-list" role="group" aria-label="当前账号的 Claude 项目"></div>
+      <form id="claude-project-preview-form" class="claude-project-preview-form">
+        <label for="claude-project-path">其他项目路径</label>
+        <div><input id="claude-project-path" type="text" maxlength="32767" autocomplete="off" spellcheck="false" placeholder="电脑上的完整项目路径，例如 C:\Work\my-project"><button id="claude-project-preview-submit" type="submit">切换项目</button></div>
+        <p class="claude-dialog-note">先检查目标项目，再在原 Claude 对话中切换。</p>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="claude-usage-dialog" class="claude-dialog claude-usage-dialog" aria-labelledby="claude-usage-title">
+    <div class="claude-dialog-heading"><div><span id="claude-usage-account" class="eyebrow">CLAUDE</span><h2 id="claude-usage-title">额度</h2></div><button id="claude-usage-close" class="icon-button" type="button" aria-label="关闭额度面板并返回输入">×</button></div>
+    <div class="claude-dialog-body">
+      <p id="claude-usage-status" class="claude-dialog-status" role="status" aria-live="polite">正在读取当前账号额度…</p>
+      <div id="claude-usage-windows" class="claude-usage-windows"></div>
+      <p id="claude-usage-captured" class="claude-usage-captured"></p>
+      <details id="claude-usage-details" class="claude-usage-details"><summary>查看原始额度文字</summary><pre id="claude-usage-text" tabindex="0" aria-label="Claude 原额度面板文字"></pre></details>
+      <div class="claude-dialog-actions"><button id="claude-usage-refresh" type="button">刷新面板</button><button id="claude-usage-recover" type="button" hidden>已核对原终端，恢复操作</button><button id="claude-usage-return" class="claude-primary-action" type="button">关闭面板并返回输入</button></div>
+      <p class="claude-dialog-note">额度来自当前 Claude 终端的 /usage。关闭后回到原对话输入。</p>
+    </div>
+  </dialog>
+  <dialog id="device-info-dialog" class="device-info-dialog" aria-labelledby="device-info-title">
+    <div class="device-info-heading"><div><span class="eyebrow">适配目标</span><h2 id="device-info-title">手机屏幕</h2></div><button id="device-info-close" class="icon-button" type="button" aria-label="关闭屏幕适配信息">×</button></div>
+    <div class="device-info-body">
+      <p>布局按浏览器的实际可用区域调整。折叠、展开或旋转后，下面的数值会更新。</p>
+      <dl class="device-metrics"><div><dt>网页视口</dt><dd id="device-layout-size">—</dd></div><div><dt>可见区域</dt><dd id="device-visual-size">—</dd></div><div><dt>页面缩放</dt><dd id="device-scale">—</dd></div><div><dt>像素比例 DPR</dt><dd id="device-dpr">—</dd></div></dl>
+      <p class="device-info-note">这里显示 CSS 像素，不是屏幕物理分辨率。真机验收需要覆盖外屏、展开、旋转和键盘；目前不宣称铰链分区已验证。</p>
+      <label for="device-report">适配信息</label><textarea id="device-report" readonly rows="7" spellcheck="false" aria-label="屏幕适配信息，仅尺寸和缩放"></textarea>
+      <div class="device-info-actions"><button id="device-info-copy" type="button">复制适配信息</button><span id="device-info-feedback" role="status"></span></div>
+      <p class="device-info-note">不采集账号、会话或设备标识，也不自动上传。点击复制后才会写入剪贴板。</p>
+    </div>
+  </dialog>
+</body>
+</html>

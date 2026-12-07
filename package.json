@@ -1,0 +1,30 @@
+{
+  "name": "aimix-local-bridge",
+  "version": "0.21.22",
+  "private": true,
+  "description": "Local mobile control bridge with explicit process binding and protected AI environments.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node bridge/server.cjs",
+    "gateway": "node gateway/start.cjs",
+    "gateway:status": "node tools/gateway-admin.cjs status",
+    "gateway:pair": "node tools/gateway-admin.cjs pair",
+    "remote:verify": "node tools/verify-public-relay.cjs",
+    "remote:renew": "node tools/renew-ip-certificate.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:bridge": "node --test tests/server.test.cjs tests/transcripts.test.cjs",
+    "test:gateway": "node --test tests/gateway*.test.cjs",
+    "preview:native": "node tools/preview-native-control.cjs",
+    "test:soak": "node tools/soak-control.cjs --minutes 17",
+    "test:control": "node --test tests/pal-control-session.test.cjs tests/pal-control-http.test.cjs tests/control-sources.test.cjs tests/bind-pal-control.test.cjs tests/bind-claude-control.test.cjs tests/claude-direct*.test.cjs tests/claude-local-panel.test.cjs tests/claude-project*.test.cjs tests/claude-native-guard.test.cjs tests/native-console.test.cjs",
+    "release:version": "node tools/set-release-version.cjs",
+    "bind:claude": "node tools/bind-claude-control.cjs",
+    "configure:claude": "node tools/configure-claude-preset.cjs",
+    "configure:apps": "node tools/configure-app-lifecycle.cjs",
+    "test:lifecycle": "node --test tests/app-lifecycle*.test.cjs tests/claude-preset*.test.cjs tests/claude-pending-session.test.cjs tests/claude-first-transcript.test.cjs tests/claude-editor-check.test.cjs tests/fixture-editor.test.cjs tests/codex-reconnect.test.cjs tests/bridge-client.test.cjs tests/gateway-server.test.cjs",
+    "bind:codex": "node tools/bind-codex-desktop.cjs",
+    "test:codex": "node --test tests/codex-*.test.cjs tests/bind-codex-desktop.test.cjs tests/transcripts.test.cjs"
+  }
+}
